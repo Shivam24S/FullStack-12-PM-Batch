@@ -62,6 +62,15 @@ app.post("/edit/:id", (req, res) => {
   res.redirect("/");
 });
 
+app.get("/delete/:id", (req, res) => {
+  const { id } = req.params;
+  const index = studentList.findIndex((s) => s.id === Number(id));
+
+  studentList.splice(index, 1);
+
+  res.redirect("/");
+});
+
 const port = 5000;
 
 app.listen(port, (err) => {
