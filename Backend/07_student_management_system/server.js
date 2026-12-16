@@ -1,10 +1,14 @@
 import express from "express";
 import HttpError from "./middleware/httpError.js";
 import connectDB from "./config/connectDB.js";
+import studentRoutes from "./routes/student.route.js";
 
 const app = express();
 
 app.use(express.json());
+
+app.use("/student", studentRoutes);
+
 app.get("/", (req, res) => {
   res.json("hello from server");
 });
@@ -33,11 +37,14 @@ async function startServer() {
 
     app.listen(port, (err) => {
       if (err) {
-        return err;
+        throw new Error(err);
       }
-      console.log(`server is running on port ${port}`);
+
+      console.log(`server running on port ${port}`);
     });
-  } catch (error) {}
+  } catch (error) {
+    console.log(error);
+  }
 }
 
 startServer();
