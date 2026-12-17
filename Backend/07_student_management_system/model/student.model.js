@@ -41,6 +41,7 @@ const studentSchema = mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  
 });
 
 const studentModel = mongoose.model("sms12pm", studentSchema);
