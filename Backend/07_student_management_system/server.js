@@ -1,5 +1,5 @@
 import express from "express";
-import HttpError from "./middleware/httpError.js";
+import HttpError from "./middleware/HttpError.js";
 import connectDB from "./config/connectDB.js";
 import studentRoutes from "./routes/student.route.js";
 
@@ -18,11 +18,11 @@ app.use((req, res, next) => {
 });
 app.use((error, req, res, next) => {
   if (res.headersSent) {
-    next(error);
+    return next(error);
   }
 
-  res
-    .status(error.statuscode || 500)
+  return res
+    .status(error.statusCode || 500)
     .json({ error: error.message || "internal server error" });
 });
 const port = 5000;
@@ -35,15 +35,12 @@ async function startServer() {
       throw new Error("failed to connect db");
     }
 
-    app.listen(port, (err) => {
-      if (err) {
-        throw new Error(err);
-      }
-
+    app.listen(port, () => {
       console.log(`server running on port ${port}`);
     });
   } catch (error) {
-    console.log(error);
+    console.error(error.message);
+    process.exitCode = 1;
   }
 }
 

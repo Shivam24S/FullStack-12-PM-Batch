@@ -8,7 +8,8 @@ async function connectDB() {
 
     return connect;
   } catch (error) {
-    console.log(error);
+    console.error("db connection failed:", error.message);
+    throw error;
   }
 }
 

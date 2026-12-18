@@ -3,18 +3,18 @@ import mongoose from "mongoose";
 const studentSchema = mongoose.Schema({
   firstName: {
     type: String,
-    require: true,
+    required: true,
     trim: true,
   },
 
   lastName: {
     type: String,
-    require: true,
+    required: true,
     trim: true,
   },
   email: {
     type: String,
-    require: true,
+    required: true,
     unique: true,
   },
   grId: {
@@ -24,7 +24,7 @@ const studentSchema = mongoose.Schema({
   course: {
     type: String,
     enum: ["fullstack", "graphics", "video editing", "ui/ux"],
-    require: true,
+    required: true,
   },
   isActive: {
     type: String,
@@ -41,6 +41,7 @@ const studentSchema = mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  
 });
 
 const studentModel = mongoose.model("sms12pm", studentSchema);
