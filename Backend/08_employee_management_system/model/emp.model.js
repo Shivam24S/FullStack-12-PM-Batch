@@ -42,6 +42,6 @@ const employeeSchema = mongoose.Schema({
   },
 });
 
-const employeeModel = mongoose.model("emp-12pm", employeeSchema);
+const employeeModel = mongoose.model("emp12pm", employeeSchema);
 
 export default employeeModel;
